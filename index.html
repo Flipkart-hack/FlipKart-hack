@@ -28,7 +28,8 @@
           </div>
           <div class="brand-name" id="liveBrandName">Hack<span>Pro</span></div>
         </div>
-        <button class="icon-btn" aria-label="Menu" onclick="alert('HackPro Menu')">
+        <!-- Menu Button opens Admin Panel -->
+        <button class="icon-btn" aria-label="Admin Login" title="Admin Panel" onclick="window.location.href='admin.html'">
           <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
             <line x1="4" y1="6" x2="20" y2="6"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -161,7 +162,7 @@
         <div class="amount-box">
           <div class="amount-info">
             <span class="amount-label">UPI ID</span>
-            <strong class="upi-value" id="upiIdText">Loading...</strong>
+            <strong class="upi-value" id="upiIdText">hopeful@ptyes</strong>
           </div>
           <button class="copy-btn" onclick="copyUpi()" title="Copy UPI ID">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -285,17 +286,13 @@
     const db = getFirestore(app);
 
     let liveConfig = {
-      upiId: "yourupi@bank",
+      upiId: "hopeful@ptyes",
       payeeName: "HackPro",
       amount: 5000,
       note: "HackPro Payment"
     };
 
-    // Live Sync Payment Settings from Admin Panel
-    onSnapshot(doc(db, "settings", "payment"), (snap) => {
-      if (snap.exists()) {
-        liveConfig = { ...liveConfig, ...snap.data() };
-      }
+    function applyPaymentLinks() {
       const formatted = "₹" + Number(liveConfig.amount).toLocaleString("en-IN");
       document.getElementById("displayAmount").textContent = formatted;
       document.getElementById("subtitleAmount").textContent = formatted;
@@ -319,6 +316,17 @@
       document.getElementById("btnPhonepe").href = `phonepe://pay?${params}`;
       document.getElementById("btnPaytm").href   = `paytmmp://pay?${params}`;
       document.getElementById("btnBhim").href    = `upi://pay?${params}`;
+    }
+
+    // Apply default config immediately before Firebase responds
+    applyPaymentLinks();
+
+    // Live Sync Payment Settings from Admin Panel
+    onSnapshot(doc(db, "settings", "payment"), (snap) => {
+      if (snap.exists()) {
+        liveConfig = { ...liveConfig, ...snap.data() };
+      }
+      applyPaymentLinks();
     });
 
     // Live Sync Website Settings from Admin Panel
