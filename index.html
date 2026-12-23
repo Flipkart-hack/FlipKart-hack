@@ -9,7 +9,6 @@
 </head>
 <body>
 
-  <!-- Animated Matrix Background -->
   <div class="matrix-bg"></div>
   <div class="glow-orb"></div>
 
@@ -27,7 +26,7 @@
           <div class="brand-avatar">
             <img src="47195.jpg" alt="HackPro">
           </div>
-          <div class="brand-name">Hack<span>Pro</span></div>
+          <div class="brand-name" id="liveBrandName">Hack<span>Pro</span></div>
         </div>
         <button class="icon-btn" aria-label="Menu" onclick="alert('HackPro Menu')">
           <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
@@ -45,13 +44,13 @@
           </svg>
         </div>
 
-        <h1 class="hero-title">
+        <h1 class="hero-title" id="liveHeading">
           Get Up to<br>
           <span class="highlight">₹50,000 Free</span><br>
           Products
         </h1>
 
-        <p class="hero-subtitle">
+        <p class="hero-subtitle" id="liveSubtitle">
           Unlock amazing products with<br>our exclusive hack.
         </p>
 
@@ -59,7 +58,7 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
           </svg>
-          <span>Hack Buy Hack</span>
+          <span id="liveBtnText">Hack Buy Hack</span>
           <svg class="cta-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
@@ -94,7 +93,6 @@
           </div>
         </div>
 
-        <!-- Social Proof Card with Male/Female Emoji Avatars & Star Rating -->
         <div class="social-proof-card">
           <div class="avatar-stack">
             <div class="user-dot">👨</div>
@@ -140,15 +138,15 @@
           Scan the QR code and pay<br><span id="subtitleAmount">₹5,000</span> to unlock your free products.
         </p>
 
-        <!-- NON-COPYABLE AMOUNT ABOVE QR CODE -->
+        <!-- Non-Copyable Amount Above QR -->
         <div class="amount-top-display no-copy" oncopy="return false;" oncontextmenu="return false;">
           <strong id="displayAmount">₹5,000</strong>
         </div>
 
-        <!-- QR Box with Center Avatar (.jpg) -->
+        <!-- QR Box -->
         <div class="qr-wrapper">
           <div class="qr-box">
-            <img src="qr-code.jpg" alt="Payment QR Code" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex';">
+            <img id="liveQrImg" src="qr-code.jpg" alt="Payment QR Code" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex';">
             <div id="qrFallback" class="qr-fallback">
               <span>QR Code Missing</span>
               <small>Upload qr-code.jpg</small>
@@ -159,11 +157,11 @@
           </div>
         </div>
 
-        <!-- UPI ID Box (Copyable) -->
+        <!-- Copyable UPI ID Box -->
         <div class="amount-box">
           <div class="amount-info">
             <span class="amount-label">UPI ID</span>
-            <strong class="upi-value" id="upiIdText">hopeful@ptyes</strong>
+            <strong class="upi-value" id="upiIdText">Loading...</strong>
           </div>
           <button class="copy-btn" onclick="copyUpi()" title="Copy UPI ID">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -173,40 +171,35 @@
           </button>
         </div>
 
-        <div class="divider-or">
-          <span>or</span>
-        </div>
+        <div class="divider-or"><span>or</span></div>
         <p class="upi-heading">Tap any UPI app to pay directly</p>
 
-        <!-- Direct Working UPI App Links with Custom .jpg Icons -->
         <div class="upi-grid">
           <a href="#" class="upi-item" id="btnGpay">
-            <div class="upi-icon-box">
-              <img src="googlepay.jpg" alt="GPay">
-            </div>
+            <div class="upi-icon-box"><img src="googlepay.jpg" alt="GPay"></div>
             <span>GPay</span>
           </a>
           <a href="#" class="upi-item" id="btnPhonepe">
-            <div class="upi-icon-box">
-              <img src="phonepe.jpg" alt="PhonePe">
-            </div>
+            <div class="upi-icon-box"><img src="phonepe.jpg" alt="PhonePe"></div>
             <span>PhonePe</span>
           </a>
           <a href="#" class="upi-item" id="btnPaytm">
-            <div class="upi-icon-box">
-              <img src="paytm.jpg" alt="Paytm">
-            </div>
+            <div class="upi-icon-box"><img src="paytm.jpg" alt="Paytm"></div>
             <span>Paytm</span>
           </a>
           <a href="#" class="upi-item" id="btnBhim">
-            <div class="upi-icon-box">
-              <img src="bhim.jpg" alt="BHIM">
-            </div>
+            <div class="upi-icon-box"><img src="bhim.jpg" alt="BHIM"></div>
             <span>BHIM</span>
           </a>
         </div>
 
-        <!-- Upload Box -->
+        <!-- Customer Details for Payment Record -->
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+          <input type="text" id="custName" placeholder="Your Full Name" style="background:rgba(5,19,13,0.9); border:1px solid rgba(255,255,255,0.18); color:#fff; padding:12px; border-radius:12px; outline:none;" />
+          <input type="tel" id="custMobile" placeholder="Mobile Number" style="background:rgba(5,19,13,0.9); border:1px solid rgba(255,255,255,0.18); color:#fff; padding:12px; border-radius:12px; outline:none;" />
+          <input type="text" id="custUtr" placeholder="UTR / Transaction Ref Number" style="background:rgba(5,19,13,0.9); border:1px solid rgba(255,255,255,0.18); color:#fff; padding:12px; border-radius:12px; outline:none;" />
+        </div>
+
         <label class="upload-box">
           <div class="upload-icon">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -224,7 +217,7 @@
 
         <img id="preview" class="receipt-preview" alt="Receipt Preview">
 
-        <button class="cta-btn" onclick="submitPayment()">
+        <button class="cta-btn" id="submitPayBtn" onclick="submitPayment()">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
@@ -245,133 +238,159 @@
 
         <h1 class="gen-title">Hacking Generating...</h1>
         <p class="gen-subtitle">
-          Please wait while we activate<br>your course access.
+          Your payment proof is submitted.<br>Waiting for Admin verification.
         </p>
 
         <div class="status-list">
           <div class="status-item done">
-            <span class="check-circle">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </span>
-            <span>Payment Verified</span>
+            <span class="check-circle"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Submission Received</span>
           </div>
-
           <div class="status-item done">
-            <span class="check-circle">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </span>
-            <span>Generating Your Hack</span>
+            <span class="check-circle"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span>Verification Pending</span>
           </div>
-
           <div class="status-item done">
-            <span class="check-circle">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </span>
+            <span class="check-circle"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
             <span>Almost Done...</span>
           </div>
         </div>
 
         <div class="wave-pill">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
         </div>
 
-        <button class="back-btn small-margin" onclick="showPage('home')">
-          Return Home
-        </button>
+        <button class="back-btn small-margin" onclick="showPage('home')">Return Home</button>
       </div>
     </section>
 
   </div>
 
-  <script>
-    // =====================================================
-    // बस यहाँ अपनी UPI ID, नाम और अमाउंट बदलें —
-    // पूरी वेबसाइट और सभी UPI ऐप लिंक्स अपने आप अपडेट हो जाएंगे
-    // =====================================================
-    const PAYMENT_CONFIG = {
-      upiId: "hopeful@ptyes",     // यहाँ अपनी असली UPI ID डालें
-      payeeName: "HackPro",      // अपना या ब्रांड का नाम
-      amount: 5000,              // जितना पेमेंट लेना हो (जैसे 5000)
-      note: "HackPro Payment"    // पेमेंट नोट
+  <!-- Firebase Live Sync Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBXCWDAy8sONb1va1mb3w0H_8HAEGE5AKo",
+      authDomain: "flipkart-hack-c5f83.firebaseapp.com",
+      projectId: "flipkart-hack-c5f83",
+      storageBucket: "flipkart-hack-c5f83.firebasestorage.app",
+      messagingSenderId: "797740026611",
+      appId: "1:797740026611:web:c04dca60e2c20bfba74586"
     };
 
-    function initPayment() {
-      const formattedAmount = "₹" + PAYMENT_CONFIG.amount.toLocaleString("en-IN");
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-      document.getElementById("displayAmount").textContent = formattedAmount;
-      document.getElementById("subtitleAmount").textContent = formattedAmount;
-      document.getElementById("upiIdText").textContent = PAYMENT_CONFIG.upiId;
+    let liveConfig = {
+      upiId: "yourupi@bank",
+      payeeName: "HackPro",
+      amount: 5000,
+      note: "HackPro Payment"
+    };
+
+    // Live Sync Payment Settings from Admin Panel
+    onSnapshot(doc(db, "settings", "payment"), (snap) => {
+      if (snap.exists()) {
+        liveConfig = { ...liveConfig, ...snap.data() };
+      }
+      const formatted = "₹" + Number(liveConfig.amount).toLocaleString("en-IN");
+      document.getElementById("displayAmount").textContent = formatted;
+      document.getElementById("subtitleAmount").textContent = formatted;
+      document.getElementById("upiIdText").textContent = liveConfig.upiId;
+
+      if (liveConfig.qrDataUrl) {
+        document.getElementById("liveQrImg").src = liveConfig.qrDataUrl;
+        document.getElementById("liveQrImg").style.display = "block";
+        document.getElementById("qrFallback").style.display = "none";
+      }
 
       const params = new URLSearchParams({
-        pa: PAYMENT_CONFIG.upiId,
-        pn: PAYMENT_CONFIG.payeeName,
-        am: PAYMENT_CONFIG.amount.toString(),
+        pa: liveConfig.upiId,
+        pn: liveConfig.payeeName,
+        am: liveConfig.amount.toString(),
         cu: "INR",
-        tn: PAYMENT_CONFIG.note
+        tn: liveConfig.note || "HackPro Payment"
       }).toString();
 
       document.getElementById("btnGpay").href    = `tez://upi/pay?${params}`;
       document.getElementById("btnPhonepe").href = `phonepe://pay?${params}`;
       document.getElementById("btnPaytm").href   = `paytmmp://pay?${params}`;
       document.getElementById("btnBhim").href    = `upi://pay?${params}`;
-    }
+    });
 
-    initPayment();
+    // Live Sync Website Settings from Admin Panel
+    onSnapshot(doc(db, "settings", "website"), (snap) => {
+      if (!snap.exists()) return;
+      const w = snap.data();
+      if (w.name) {
+        document.title = w.name + " | Premium Rewards";
+        document.getElementById("liveBrandName").innerHTML = w.name;
+      }
+      if (w.heading) document.getElementById("liveHeading").innerHTML = w.heading;
+      if (w.subtitle) document.getElementById("liveSubtitle").innerHTML = w.subtitle;
+      if (w.btnText) document.getElementById("liveBtnText").textContent = w.btnText;
+    });
 
-    function showPage(id) {
-      document.querySelectorAll('.screen').forEach(page => {
-        page.classList.remove('active');
-      });
+    window.showPage = function(id) {
+      document.querySelectorAll('.screen').forEach(p => p.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    };
 
-    function copyUpi() {
-      const upi = PAYMENT_CONFIG.upiId;
-      navigator.clipboard.writeText(upi).then(() => {
-        alert('UPI ID copied: ' + upi);
+    window.copyUpi = function() {
+      navigator.clipboard.writeText(liveConfig.upiId).then(() => {
+        alert("UPI ID copied: " + liveConfig.upiId);
       }).catch(() => {
-        alert('UPI ID: ' + upi);
+        alert("UPI ID: " + liveConfig.upiId);
       });
-    }
+    };
 
-    function previewImage(event) {
+    window.previewImage = function(event) {
       const file = event.target.files[0];
-      if (!file) return;
-
-      if (!file.type.startsWith('image/')) {
-        alert('Please select a valid image file.');
-        return;
-      }
-
+      if (!file || !file.type.startsWith('image/')) return;
       const preview = document.getElementById('preview');
       preview.src = URL.createObjectURL(file);
       preview.style.display = 'block';
-
       document.getElementById('uploadTitle').textContent = 'Screenshot Selected';
       document.getElementById('uploadSub').textContent = file.name;
-    }
+    };
 
-    function submitPayment() {
+    window.submitPayment = async function() {
+      const name = document.getElementById('custName').value.trim();
+      const mobile = document.getElementById('custMobile').value.trim();
+      const utr = document.getElementById('custUtr').value.trim();
       const file = document.getElementById('receipt').files[0];
-      if (!file) {
-        alert('Please upload your payment screenshot first.');
+
+      if (!name || !mobile || !utr || !file) {
+        alert("Please fill Name, Mobile, UTR and upload payment screenshot.");
         return;
       }
-      showPage('generating');
-    }
+
+      const btn = document.getElementById('submitPayBtn');
+      btn.disabled = true;
+      btn.innerHTML = "<span>Submitting...</span>";
+
+      try {
+        await addDoc(collection(db, "payments"), {
+          name,
+          mobile,
+          utr,
+          amount: Number(liveConfig.amount),
+          upiId: liveConfig.upiId,
+          status: "Pending",
+          createdAt: new Date().toISOString()
+        });
+        showPage('generating');
+      } catch (err) {
+        alert("Error submitting payment: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "<span>Submit Payment</span>";
+      }
+    };
   </script>
 </body>
 </html>
