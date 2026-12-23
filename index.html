@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020805">
+  <title>HackPro | Premium Rewards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Matrix Background -->
+  <div class="matrix-bg"></div>
+  <div class="glow-orb"></div>
+
+  <div class="app-container">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="home" class="screen active">
+      <div class="hero-backdrop">
+        <img src="47195.jpg" alt="" class="hero-bg-img">
+        <div class="hero-bg-overlay"></div>
+      </div>
+
+      <header class="top-header">
+        <div class="brand">
+          <div class="brand-avatar">
+            <img src="47195.jpg" alt="HackPro">
+          </div>
+          <div class="brand-name">Hack<span>Pro</span></div>
+        </div>
+        <button class="icon-btn" aria-label="Menu" onclick="alert('HackPro Menu')">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="hero-content">
+        <div class="gift-badge">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M20 7h-2.18c.11-.31.18-.65.18-1a3 3 0 0 0-3-3c-1.15 0-2.15.65-2.66 1.6L12 5.2l-.34-.6A3.005 3.005 0 0 0 9 3a3 3 0 0 0-3 3c0 .35.07.69.18 1H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zm-5-2a1 1 0 0 1 1 1c0 .55-.45 1-1 1h-2.11l.72-1.26A1 1 0 0 1 15 5zM9 5c.35 0 .68.18.89.49L10.61 7H9a1 1 0 0 1-1-1 1 1 0 0 1 1-1zm-5 5V9h7v2H4zm2 10v-7h5v7H6zm12 0h-5v7h5v7zm2-9h-7V9h7v2z"/>
+          </svg>
+        </div>
+
+        <h1 class="hero-title">
+          Get Up to<br>
+          <span class="highlight">₹50,000 Free</span><br>
+          Products
+        </h1>
+
+        <p class="hero-subtitle">
+          Unlock amazing products with<br>our exclusive hack.
+        </p>
+
+        <button class="cta-btn" onclick="showPage('payment')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>Hack Buy Hack</span>
+          <svg class="cta-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+              </svg>
+            </div>
+            <span>Secure<br>Process</span>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <span>Instant<br>Access</span>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+              </svg>
+            </div>
+            <span>Premium<br>Offers</span>
+          </div>
+        </div>
+
+        <!-- Social Proof Card with Male/Female Emoji Avatars & Star Rating -->
+        <div class="social-proof-card">
+          <div class="avatar-stack">
+            <div class="user-dot">👨</div>
+            <div class="user-dot">👩</div>
+            <div class="user-dot">🧔</div>
+          </div>
+          <div class="social-text">
+            <strong>Join 100,000+ Users</strong>
+            <div class="rating-row">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.9 Rating • Unlock Free Products</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAYMENT SCREEN ==================== -->
+    <section id="payment" class="screen">
+      <header class="top-header payment-header">
+        <button class="back-btn" onclick="showPage('home')">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Back</span>
+        </button>
+        <div class="brand-avatar small-avatar">
+          <img src="47195.jpg" alt="HackPro">
+        </div>
+      </header>
+
+      <div class="glass-panel">
+        <div class="panel-title-row">
+          <div class="wallet-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M21 7H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-1 9h-4a2 2 0 0 1 0-4h4v4zM4 5h14a1 1 0 0 0 0-2H4a2 2 0 0 0-2 2v1h2V5z"/>
+            </svg>
+          </div>
+          <h2>Complete Your Payment</h2>
+        </div>
+
+        <p class="panel-subtitle">
+          Scan the QR code and pay<br><span id="subtitleAmount">₹5,000</span> to unlock your free products.
+        </p>
+
+        <!-- NON-COPYABLE AMOUNT ABOVE QR CODE -->
+        <div class="amount-top-display no-copy" oncopy="return false;" oncontextmenu="return false;">
+          <strong id="displayAmount">₹5,000</strong>
+        </div>
+
+        <!-- QR Box with Center Avatar (.jpg) -->
+        <div class="qr-wrapper">
+          <div class="qr-box">
+            <img src="qr-code.jpg" alt="Payment QR Code" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='flex';">
+            <div id="qrFallback" class="qr-fallback">
+              <span>QR Code Missing</span>
+              <small>Upload qr-code.jpg</small>
+            </div>
+            <div class="qr-center-logo">
+              <img src="47195.jpg" alt="HackPro">
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI ID Box (Copyable) -->
+        <div class="amount-box">
+          <div class="amount-info">
+            <span class="amount-label">UPI ID</span>
+            <strong class="upi-value" id="upiIdText">hopeful@ptyes</strong>
+          </div>
+          <button class="copy-btn" onclick="copyUpi()" title="Copy UPI ID">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="divider-or">
+          <span>or</span>
+        </div>
+        <p class="upi-heading">Tap any UPI app to pay directly</p>
+
+        <!-- Direct Working UPI App Links with Custom .jpg Icons -->
+        <div class="upi-grid">
+          <a href="#" class="upi-item" id="btnGpay">
+            <div class="upi-icon-box">
+              <img src="googlepay.jpg" alt="GPay">
+            </div>
+            <span>GPay</span>
+          </a>
+          <a href="#" class="upi-item" id="btnPhonepe">
+            <div class="upi-icon-box">
+              <img src="phonepe.jpg" alt="PhonePe">
+            </div>
+            <span>PhonePe</span>
+          </a>
+          <a href="#" class="upi-item" id="btnPaytm">
+            <div class="upi-icon-box">
+              <img src="paytm.jpg" alt="Paytm">
+            </div>
+            <span>Paytm</span>
+          </a>
+          <a href="#" class="upi-item" id="btnBhim">
+            <div class="upi-icon-box">
+              <img src="bhim.jpg" alt="BHIM">
+            </div>
+            <span>BHIM</span>
+          </a>
+        </div>
+
+        <!-- Upload Box -->
+        <label class="upload-box">
+          <div class="upload-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <div class="upload-text">
+            <strong id="uploadTitle">Upload Payment Screenshot</strong>
+            <span id="uploadSub">After making the payment</span>
+          </div>
+          <input type="file" id="receipt" accept="image/*" onchange="previewImage(event)">
+        </label>
+
+        <img id="preview" class="receipt-preview" alt="Receipt Preview">
+
+        <button class="cta-btn" onclick="submitPayment()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Submit Payment</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== GENERATING SCREEN ==================== -->
+    <section id="generating" class="screen">
+      <div class="generating-wrapper">
+        <div class="progress-ring-container">
+          <div class="progress-ring-spin"></div>
+          <div class="progress-ring-inner">
+            <img src="47195.jpg" alt="Processing">
+          </div>
+        </div>
+
+        <h1 class="gen-title">Hacking Generating...</h1>
+        <p class="gen-subtitle">
+          Please wait while we activate<br>your course access.
+        </p>
+
+        <div class="status-list">
+          <div class="status-item done">
+            <span class="check-circle">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>Payment Verified</span>
+          </div>
+
+          <div class="status-item done">
+            <span class="check-circle">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>Generating Your Hack</span>
+          </div>
+
+          <div class="status-item done">
+            <span class="check-circle">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>Almost Done...</span>
+          </div>
+        </div>
+
+        <div class="wave-pill">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+
+        <button class="back-btn small-margin" onclick="showPage('home')">
+          Return Home
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =====================================================
+    // बस यहाँ अपनी UPI ID, नाम और अमाउंट बदलें —
+    // पूरी वेबसाइट और सभी UPI ऐप लिंक्स अपने आप अपडेट हो जाएंगे
+    // =====================================================
+    const PAYMENT_CONFIG = {
+      upiId: "hopeful@ptyes",     // यहाँ अपनी असली UPI ID डालें
+      payeeName: "HackPro",      // अपना या ब्रांड का नाम
+      amount: 5000,              // जितना पेमेंट लेना हो (जैसे 5000)
+      note: "HackPro Payment"    // पेमेंट नोट
+    };
+
+    function initPayment() {
+      const formattedAmount = "₹" + PAYMENT_CONFIG.amount.toLocaleString("en-IN");
+
+      document.getElementById("displayAmount").textContent = formattedAmount;
+      document.getElementById("subtitleAmount").textContent = formattedAmount;
+      document.getElementById("upiIdText").textContent = PAYMENT_CONFIG.upiId;
+
+      const params = new URLSearchParams({
+        pa: PAYMENT_CONFIG.upiId,
+        pn: PAYMENT_CONFIG.payeeName,
+        am: PAYMENT_CONFIG.amount.toString(),
+        cu: "INR",
+        tn: PAYMENT_CONFIG.note
+      }).toString();
+
+      document.getElementById("btnGpay").href    = `tez://upi/pay?${params}`;
+      document.getElementById("btnPhonepe").href = `phonepe://pay?${params}`;
+      document.getElementById("btnPaytm").href   = `paytmmp://pay?${params}`;
+      document.getElementById("btnBhim").href    = `upi://pay?${params}`;
+    }
+
+    initPayment();
+
+    function showPage(id) {
+      document.querySelectorAll('.screen').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyUpi() {
+      const upi = PAYMENT_CONFIG.upiId;
+      navigator.clipboard.writeText(upi).then(() => {
+        alert('UPI ID copied: ' + upi);
+      }).catch(() => {
+        alert('UPI ID: ' + upi);
+      });
+    }
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        alert('Please select a valid image file.');
+        return;
+      }
+
+      const preview = document.getElementById('preview');
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+
+      document.getElementById('uploadTitle').textContent = 'Screenshot Selected';
+      document.getElementById('uploadSub').textContent = file.name;
+    }
+
+    function submitPayment() {
+      const file = document.getElementById('receipt').files[0];
+      if (!file) {
+        alert('Please upload your payment screenshot first.');
+        return;
+      }
+      showPage('generating');
+    }
+  </script>
+</body>
+</html>
